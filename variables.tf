@@ -131,6 +131,12 @@ variable "network_cidr" {
   default     = "10.0.0.0/16"
 }
 
+variable "nodeport_source_ips" {
+  description = "Public source CIDRs allowed to reach NodePort services (TCP 30000-32767) on every node, in addition to network_cidr. The default keeps the historical open-to-the-world rule. Set [] when all load balancers target nodes over the private network, so NodePorts (and every LoadBalancer Service behind them) are reachable only from the private network."
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
 variable "subnet_cidr" {
   description = "CIDR block for the subnet"
   type        = string

@@ -193,6 +193,7 @@ No modules.
 | <a name="input_nb_worker_servers"></a> [nb\_worker\_servers](#input\_nb\_worker\_servers) | Number of worker nodes in the RKE2 cluster | `number` | n/a | yes |
 | <a name="input_network_cidr"></a> [network\_cidr](#input\_network\_cidr) | CIDR block for the private network | `string` | `"10.0.0.0/16"` | no |
 | <a name="input_network_zone"></a> [network\_zone](#input\_network\_zone) | Network zone for the subnet | `string` | `"eu-central"` | no |
+| <a name="input_nodeport_source_ips"></a> [nodeport\_source\_ips](#input\_nodeport\_source\_ips) | Public source CIDRs allowed to reach NodePort services (TCP 30000-32767) on every node, in addition to network\_cidr. The default keeps the historical open-to-the-world rule. Set [] when all load balancers target nodes over the private network, so NodePorts (and every LoadBalancer Service behind them) are reachable only from the private network. | `list(string)` | <pre>[<br/>  "0.0.0.0/0"<br/>]</pre> | no |
 | <a name="input_private_ips_workers"></a> [private\_ips\_workers](#input\_private\_ips\_workers) | List of worker nodes private IPs | `list(string)` | n/a | yes |
 | <a name="input_rke2_channel"></a> [rke2\_channel](#input\_rke2\_channel) | The RKE2 channel to use for installation (e.g. stable, latest, v1.28). Ignored when `rke2_version` is set. | `string` | `"stable"` | no |
 | <a name="input_rke2_token"></a> [rke2\_token](#input\_rke2\_token) | RKE2 cluster token | `string` | n/a | yes |

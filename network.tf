@@ -82,10 +82,11 @@ resource "hcloud_firewall" "control_plane" {
     direction = "in"
     port      = "30000-32767"
     protocol  = "tcp"
-    source_ips = [
-      var.network_cidr,
-      "0.0.0.0/0" # Allow external access for NodePort services
-    ]
+    # The private network always; the public interface only for
+    # var.nodeport_source_ips. hcloud load balancers that target servers with
+    # use_private_ip reach NodePorts over the private network, so they need
+    # no public source here.
+    source_ips = concat([var.network_cidr], var.nodeport_source_ips)
   }
 
   # Canal CNI with VXLAN (8472) - All RKE2 nodes to all RKE2 nodes
@@ -187,10 +188,11 @@ resource "hcloud_firewall" "worker" {
     direction = "in"
     port      = "30000-32767"
     protocol  = "tcp"
-    source_ips = [
-      var.network_cidr,
-      "0.0.0.0/0" # Allow external access for NodePort services
-    ]
+    # The private network always; the public interface only for
+    # var.nodeport_source_ips. hcloud load balancers that target servers with
+    # use_private_ip reach NodePorts over the private network, so they need
+    # no public source here.
+    source_ips = concat([var.network_cidr], var.nodeport_source_ips)
   }
 
   # Canal CNI with VXLAN (8472) - All RKE2 nodes to all RKE2 nodes
